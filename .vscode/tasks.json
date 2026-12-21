@@ -345,6 +345,66 @@
         "--out",
         "${workspaceFolder}/results/final_report.pdf"
       ]
+    },
+    {
+      "label": "Notes: Run selected LSTM detector",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "lstm_anomaly_detect.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Notes: Verify completed LSTM study",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "verify_lstm_anomaly.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg"
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Notes: Build LSTM method report",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "windows": {
+        "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe"
+      },
+      "args": [
+        "build_lstm_anomaly_report.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "MPLBACKEND": "Agg"
+        }
+      },
+      "problemMatcher": []
     }
   ]
 }

@@ -146,6 +146,59 @@
         "OMP_NUM_THREADS": "1",
         "MPLBACKEND": "Agg"
       }
+    },
+    {
+      "name": "Detect with notes-method LSTM",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/lstm_anomaly_detect.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MPLBACKEND": "Agg"
+      }
+    },
+    {
+      "name": "Run fresh notes-method LSTM study",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/lstm_anomaly_study.py",
+      "args": [
+        "--out",
+        "${workspaceFolder}/results/lstm_anomaly_local",
+        "--notes-sha256",
+        "8c733cfd20e1407801fa11a40b31a23846aafab551da5a9bfa1ff657723a8173"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MPLBACKEND": "Agg"
+      }
+    },
+    {
+      "name": "Build notes-method report",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/build_lstm_anomaly_report.py",
+      "args": [
+        "--out",
+        "${workspaceFolder}/results/lstm_anomaly_report.pdf"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MPLBACKEND": "Agg"
+      }
     }
   ]
 }

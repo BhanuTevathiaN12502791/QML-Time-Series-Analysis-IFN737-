@@ -62,6 +62,9 @@ Open **Run and Debug** and choose a configuration, then press **F5**:
 | Plot local learning/resource curves | Render and verify the completed local measurements | Completed local curve trials |
 | Run holiday and seasonal event study | Run the project's event-analysis entry point | Extracted 2025 event data and forecasting dependencies |
 | Build final results PDF | Write `results/final_report.pdf` | Report dependencies and completed analysis outputs |
+| Detect with notes-method LSTM | Apply the saved percentage-error detector | Selected `models/lstm_anomaly/0185-E/model.pt` and AnoLT source |
+| Run fresh notes-method LSTM study | Run 135 neural trials in `results/lstm_anomaly_local` | AnoLT source and optional forecasting dependencies |
+| Build notes-method report | Write `results/lstm_anomaly_report.pdf` | Verified notes-method outputs and report dependencies |
 
 All configurations use the selected interpreter, the repository as working directory and single-thread CPU environment variables. They do not connect to a live feed. Detection happens after an observed interval. An anomaly flag does not establish a crash cause.
 
@@ -98,6 +101,14 @@ Use **Python: Install report and notebook dependencies** for the report/Jupyter 
 On Windows, use `.\.venv\Scripts\python.exe` for the same script arguments.
 
 ## Tests and notebook
+
+The [notes-method guide](NOTES_METHOD.md) documents the new LSTM anomaly rule,
+the classical Schetakis architectures, calibration and reproduction. The fresh
+study Run/Debug configuration uses a separate output directory. To verify or
+analyse that fresh run, pass `--out results/lstm_anomaly_local` to
+`verify_lstm_anomaly.py` and `analyse_lstm_anomaly.py`; pass
+`--results results/lstm_anomaly_local` to the report builder. The detector command
+uses the packaged checkpoint selected using validation labels only.
 
 The Testing view discovers `unittest` files matching `test_*.py`. The baseline synthetic suite does not require downloading AnoLT. A forecasting smoke test runs when PyTorch is installed. Select the same `.venv` interpreter in the Testing view.
 

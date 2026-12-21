@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "primary_site": "0185-E",
+  "extra_sites": [
+    "3453-S",
+    "2103-E",
+    "3453-N",
+    "2433-E",
+    "4144-W",
+    "4216-S",
+    "2100-N",
+    "4441-N"
+  ],
+  "seeds": [
+    17,
+    42,
+    91
+  ],
+  "training_days": [
+    7,
+    14,
+    28,
+    56,
+    84,
+    112,
+    140
+  ],
+  "models": [
+    "current_lstm",
+    "schetakis_dense",
+    "schetakis_lstm"
+  ],
+  "current_epochs": 40,
+  "paper_epochs": 20,
+  "latent": 4,
+  "window": 20,
+  "split": [
+    0.7,
+    0.85,
+    1.0
+  ],
+  "code_sha256": {
+    "lstm_anomaly_study.py": "42ae895c783befcc885a7ca8bfae38659d6ee847d2269fb12076ac3138b3a6b5",
+    "lstm_anomaly_models.py": "7814107c66855ee789554a9b2b0e0bf2208bde2c64aaac102d6cea705c3adea6",
+    "forecast_anomaly.py": "d3a029815ef0297122bae8dbb6aceab17c67f653e94574129ab704dcdea33be2",
+    "learning_forecast.py": "39c039d8188025eb0db22fac02b9007d6f0dca3e112dc85df08cc4d0712907ab",
+    "core.py": "75fbdbc6ad1eacf3f3e5cc5f8b48e4a2654597cd79b2d5c80514329c5f23b447"
+  },
+  "sources": {
+    "0185-E": "1c3d86712dfdce5eb43ac4aa33519cdac00806865589ecce934c7e52598e6e51",
+    "3453-S": "3aa01cb4b46087c8b19342a1907c36e23f51c30a8c3bee2e0730f35de517ebb5",
+    "2103-E": "0f77fec68dfa62d2d6aa12f462b07e1a911ace887a111db3ac5677f1d711dfd4",
+    "3453-N": "453ccc4e9d2d724da7ee3509ddca7347ee7a6ab4ae3b2eb8bdb0ea05ff36389a",
+    "2433-E": "b6c73da745de1663e7c88fd66b4f39b8574ad59281404d3ec4a99231085fc906",
+    "4144-W": "358671fe7a6291e8531f5f46f48e8c4e217b8aeb350eceea68fd1b0ecda2321c",
+    "4216-S": "820a05fce0130a018312368af2b26adc79195e4cc939d844ab1c8e030ae03491",
+    "2100-N": "dffda13e53baa8053b9b439fcce1b6d42cfa6994c7bed069d4c570d65f6305ca",
+    "4441-N": "a6ca98583bc0650dd85ca4e858fab00a4a3cdf19d6d30739ae984f24132ada49"
+  },
+  "user_notes_sha256": "8c733cfd20e1407801fa11a40b31a23846aafab551da5a9bfa1ff657723a8173",
+  "source_paper": {
+    "title": "Quantum neural networks with data re-uploading for urban traffic time series forecasting",
+    "doi": "10.1038/s41598-025-04546-8",
+    "figures": [
+      5,
+      6,
+      8
+    ]
+  },
+  "evaluation": "Exploratory historical AnoLT evaluation. One fixed 70/15/15 chronology per section; both original label sets. Previously examined data, not a new external test.",
+  "selected_extra_sites": "First eight final-role sites in SHA256(notes-method-v1:site) order by default; chosen independently of new model results.",
+  "history_study": "Seven predeclared calendar lookbacks on 0185-E, ending at fixed70%boundary; same future targets for all models and histories.",
+  "multisite_study": "Additional final-role sections use all observations in their first70%; one chronology and three seeds; not the original full117-site/threefold benchmark.",
+  "score": "100*abs(prediction-observation)/observation; equality to integer X in1..100 is flagged.",
+  "zero_policy": "Observed=0,predicted=0 gives0%; observed=0,predicted>0 gives+infinity and flags at every finite X. Zero counts are retained.",
+  "threshold": "Maximise pointwise validation F1 on inspector1, then minimise FP, then choose larger X; freeze before test and reuse for inspector2.",
+  "confusion": "TP=label1andflag; FP=label0andflag; FN=label1andnotflag; TN=label0andnotflag. Normal correct readings never increment FN.",
+  "current_model": "LSTM(1,32)->Linear(32,1), Adam.001,batch64,40epoch budget by default; choose best validationMSE checkpoint. Existing architecture; fixed epoch budget replaces prior patience7 stopping.",
+  "paper_models": "Encoder LSTM32->Linear(Nq=4), pretrain reconstruction then freeze. Encoder seed=seed+10000 independently of head, matched across both regressors; head seed=seed+20000. ScenarioA:Linear(4,16)->ReLU->Linear(16,1). ScenarioB:reshape embedding as4scalar timesteps->LSTM(1,4)->Linear(4,1). Adam.0005,batch32,20epochs each stage.",
+  "reconstruction": "Figure6 decoder Linear(4,4), repeat code20steps,LSTM(4,32),Linear(32,1). Reconstruction readout/repetition and hidden ReLU are explicit choices where implementation is underspecified.",
+  "adaptation": "Melbourne15minute counts and chronologicalsplit/train-onlyzscaling replace Athens1.5minute data and fivefoldGapKFold. Architecture reproduction, not reproduction of Athens scores. No quantum layer/data re-uploading.",
+  "target_validity": "Twenty observed quarter-hour lags must be consecutive; no target value is an input; no imputation. Lagged observations from earlier test intervals are available for rolling one-step prediction.",
+  "epochs": "Loss curves are training/validation only. Test evaluates the best-validation checkpoint once; test errors do not choose epochs/history/architecture.",
+  "timing": "Fresh single-thread serial CPU processes; imports and source loading excluded. Training includes preparation, model fit, autoencoder pretraining, encoder transformation and validation threshold calibration; final test inference/file I/O excluded. RSS sampled every2ms includes libraries.",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5"
+}

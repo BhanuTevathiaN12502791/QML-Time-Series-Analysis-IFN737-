@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "target_count": true,
+    "observations": true,
+    "predictions": true,
+    "decisions": true
+  },
+  "passed": true
+}

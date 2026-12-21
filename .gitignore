@@ -58,3 +58,10 @@ data_events/
 # Compact compressed predictions are published; keep the expanded copy local.
 results/events2025/predictions.csv
 results/events2025_local/
+
+# Neural method trial states/arrays are delivered as a separate archive.
+results/lstm_anomaly/trials/
+results/lstm_anomaly_local/
+results/lstm_anomaly/selected_test_predictions.csv.gz
+results/lstm_anomaly_report.pdf
+results/final_report.pdf

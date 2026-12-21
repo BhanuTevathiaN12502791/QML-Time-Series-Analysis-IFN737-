@@ -1,0 +1,18 @@
+{
+  "trials": 135,
+  "sections": 9,
+  "prediction_arrays_checked": 270,
+  "checks": {
+    "source_and_code_hashes": true,
+    "trial_grid": true,
+    "array_targets_and_gaps": true,
+    "scaling_training_only": true,
+    "thresholds_validation_only": true,
+    "confusion_and_forecast_metrics": true,
+    "saved_states_reproduce": true,
+    "matched_paper_encoders": true,
+    "training_histories_have_promised_epochs": true
+  },
+  "passed": true,
+  "interpretation": "Saved model replay and independently recomputed arithmetic/chronology; not new external validation."
+}

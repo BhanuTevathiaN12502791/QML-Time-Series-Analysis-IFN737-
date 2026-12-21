@@ -1,0 +1,13 @@
+{
+  "site": "0185-E",
+  "model": "current_lstm",
+  "training_days": 56,
+  "seed": 42,
+  "threshold_pct": 33,
+  "validation_f1": 0.03076923076923077,
+  "validation_fp": 179,
+  "test_f1_set1": 0.08783783783783784,
+  "test_mae": 14.918433847881499,
+  "model_path": "models/lstm_anomaly/0185-E/model.pt",
+  "rule": "Seed42; highest validation inspector1 F1, fewer FP, fewer parameters, model name, then shorter history. Test metrics are descriptive after selection."
+}

@@ -157,7 +157,40 @@ The fetch downloads about 1.6 GB across twelve monthly ZIPs, verifies their hash
 
 Source intervals end in fixed AEST. The study subtracts 15 minutes and converts to Melbourne civil time before assigning calendar dates; daylight-saving days contain 92 or 100 intervals. One absent source day and thirteen incomplete/alarmed source days are retained as explicit coverage gaps. Complete-day comparisons require all expected targets. Weather markers and daily error/demand flags are screening context, not verified incidents. School-calendar comparisons balance weekday means but cannot establish causal effects.
 
-## Final PDF and VS Code
+## Notes method: LSTM percentage-error anomaly detection
+
+The requested neural detector is implemented in `lstm_anomaly_study.py` and
+`lstm_anomaly_detect.py`. It predicts a count from 20 past readings and flags a
+point when `100 * abs(predicted-observed) / observed >= X`. The integer threshold
+X is calibrated over 1%-100% using validation inspector1 F1, then frozen for both
+inspectors' test labels. Zero counts have an explicit rule and exported diagnostics.
+
+The study compares the current direct LSTM with classical autoencoder+dense and
+autoencoder+LSTM architectures following Schetakis et al. (2025). It covers seven
+training-history sizes and three seeds on 0185-E, plus eight predetermined additional
+sections, for 135 neural fits. Both paper heads use identical frozen pretrained
+encoders. This nine-section study is separate from the earlier full IF benchmark.
+The topology, adaptations, calibration choices, source references and commands are
+documented in [the notes-method guide](docs/NOTES_METHOD.md).
+
+```sh
+python lstm_anomaly_detect.py
+```
+
+The prepared checkout contains the validation-selected model. Fresh clones must
+train it or obtain the new model archive. VS Code includes **Detect with
+notes-method LSTM**, **Run fresh notes-method LSTM study**, and **Build notes-method
+report** configurations. Test labels do not select the deployable checkpoint.
+
+The completed study has **135 verified trials and 66 passing local tests**.
+The validation-selected current LSTM uses 56 training days, seed 42 and X=33%;
+its later inspector-1 test F1 is 0.088 and MAE is 14.918. Anomaly F1 remains low,
+so these results do not establish a reliable incident detector. The paper-based
+variants did not improve the nine-section mean over the current LSTM.
+[Updated report, result tables and trained neural models](https://github.com/BhanuTevathiaN12502791/QML-Time-Series-Analysis-IFN737-/releases/tag/v1.2.0)
+are provided with the release.
+
+## Earlier final PDF and VS Code
 
 The final 16-page report combines the original anomaly benchmark, all learning/resource curves, Christmas and event tests, seasonal/school comparisons, timing trade-offs and limitations. Download it and the result/model archives from [release v1.1.0](https://github.com/BhanuTevathiaN12502791/QML-Time-Series-Analysis-IFN737-/releases/tag/v1.1.0).
 

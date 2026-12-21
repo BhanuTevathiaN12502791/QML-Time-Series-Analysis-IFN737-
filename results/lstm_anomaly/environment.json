@@ -1,0 +1,23 @@
+{
+  "python": "3.13.5",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "reportlab": "5.1.0",
+    "pypdf": "7.1.1",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "recording_scope": "Post-run environment; no package updates were made during this run",
+  "code_sha256": {
+    "verify_lstm_anomaly.py": "0551ab04808804f1345fd872a8aa7fe2a325a10e00e7681fef7c4c10d76fd874",
+    "lstm_anomaly_study.py": "42ae895c783befcc885a7ca8bfae38659d6ee847d2269fb12076ac3138b3a6b5",
+    "lstm_anomaly_models.py": "7814107c66855ee789554a9b2b0e0bf2208bde2c64aaac102d6cea705c3adea6",
+    "analyse_lstm_anomaly.py": "970e2445b44c955ed733cb01f6e64b3f85c990bab2999d7866e2db1031d992b9",
+    "build_lstm_anomaly_report.py": "8a5a1b09c02fd6018e287fb6156a46ff1066e0bcb051afa54031aed982efc579",
+    "lstm_anomaly_detect.py": "9e8754770fa44860ba1ae007bc46a014bcf0c6c9d881127818addfd74cfe6346"
+  }
+}
